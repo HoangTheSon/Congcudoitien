@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title> Monney Express</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/apple-touch-icon.png">
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .flag {
+            width: 25px;
+            height: 16px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        select.form-select {
+            background-color: #f0f0f0; /* nền nhạt để thấy cờ trắng */
+            padding-right: 35px; /* khoảng trống cho cờ */
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 25px 16px;
+        }
+
+        /* alert kết quả có cờ */
+        #ketQua img.flag {
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+
+        <!-- ================== CARD ĐỔI TIỀN ================== -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white fw-bold">
+                🔄 Công cụ đổi tiền
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Số tiền</label>
+                        <input id="soTien" type="number" class="form-control" placeholder="Nhập số tiền">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Từ tiền</label>
+                        <select id="tuTien" class="form-select">
+                            <option value="JPY" data-flag="https://flagcdn.com/jp.svg">JPY</option>
+                            <option value="USD" data-flag="https://flagcdn.com/us.svg">USD</option>
+                            <option value="KRW" data-flag="https://flagcdn.com/kr.svg">KRW</option>
+                            <option value="CNY" data-flag="https://flagcdn.com/cn.svg">CNY</option>
+                            <option value="VND" data-flag="https://flagcdn.com/vn.svg">VND</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Sang tiền</label>
+                        <select id="sangTien" class="form-select">
+                            <option value="VND" data-flag="https://flagcdn.com/vn.svg">VND</option>
+                            <option value="JPY" data-flag="https://flagcdn.com/jp.svg">JPY</option>
+                            <option value="USD" data-flag="https://flagcdn.com/us.svg">USD</option>
+                            <option value="KRW" data-flag="https://flagcdn.com/kr.svg">KRW</option>
+                            <option value="CNY" data-flag="https://flagcdn.com/cn.svg">CNY</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="doiTien" class="btn btn-success w-25 mt-4 d-block mx-auto">
+                    Đổi tiền
+                </button>
+
+                <!-- KẾT QUẢ -->
+                <div id="ketQua" class="alert alert-info mt-3">
+                    👉 Nhập số tiền và bấm “Đổi tiền”
+                </div>
+            </div>
+        </div>
+
+        <!-- ================== BẢNG TỶ GIÁ ================== -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-secondary text-white fw-bold">
+                📊 Tỷ giá tham khảo (ngoại tệ → VND)
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-bordered text-center mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tiền tệ</th>
+                            <th>Giá</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bangTyGia">
+                        <tr>
+                            <td colspan="2">Đang tải tỷ giá...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer small text-muted">
+                ⏱️ Cập nhật lúc: <span id="thoiGianCapNhat">---</span>
+            </div>
+        </div>
+
+        <!-- ================== CHÚ Ý ================== -->
+        <div class="alert alert-warning">
+            ⚠️ <strong>Chú ý:</strong><br>
+            Tỷ giá hiển thị là tỷ giá tham khảo từ các ngân hàng quốc tế,
+            <strong>không bao gồm phí dịch vụ</strong>.<br>
+            Khi đổi tiền thực tế tại các dịch vụ trung gian (ví dụ: Dcom),
+            tỷ giá có thể chênh lệch so với giá hiển thị.
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
